@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us - 6 Nights at Seoul</title>
+    <link rel="stylesheet" href="horror.css">
+    <style>
+   html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden; 
+  overflow-y: auto;  
+}
+   .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 2rem 1rem;
+}
+
+.member {
+    height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--glow);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    box-shadow: 0 0 15px rgba(255,0,0,0.2); 
+    width: 90%;            
+    font-size: 1.2em;       
+    background-color: #1a1a1a; 
+    color: white;
+    margin: 20px auto;     
+}
+
+.member img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+h3 {
+    margin: 0.6rem 0;
+}
+    
+    /* phones → 1 column */
+    @media(max-width:600px){
+        .team-grid{grid-template-columns:1fr;}
+    }
+    </style>
+  
+</head>
+<body>
+<div class="navbar">
+    <div class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Navigation</a>
+        <div class="dropdown-content">
+            <a href="index.html">Home</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="tickets.html">Tickets</a>
+            <a href="map.html">Park Map</a>
+            <a href="event.html">Events</a>
+            <a href="Dinner.html">Dining & Shopping</a>
+            <a href="Visitor.html">Visitor Info</a>
+            <a href="ContactUs.html">Contact Us</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+    </div>
+</div>
+<style>
+.dropbtn {
+    background-color: var(--blood);
+    color: var(--bone);
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown button on hover & focus */
+.dropbtn:hover, .dropbtn:focus {
+    background-color: var(--glow);
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: fixed;
+    background-color: var(--mist);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: var(--bone);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+    background-color: var(--glow);
+}</style>
+
+<h1>The Cursed Crew</h1>
+
+<section class="team-grid">
+    <div class="member">
+        <img src="Lee Jia Yi.png" alt="Lee Jia Yi">
+        <h3>Lee Jia Yi</h3>
+        <p>ID: 0389090<br>Lead Necromancer</p>
+    </div>
+
+    <div class="member">
+        <img src="Lai Guan Yan.jpg" alt="Lai Guan Yan">
+        <h3>Lai Guan Yan</h3>
+        <p>ID: 0388615<br>Scare-actor Coordinator</p>
+    </div>
+
+    <div class="member">
+        <img src="ahmed.jpg" alt="Ahmed Salaheldin">
+        <h3>Ahmed Salaheldin</h3>
+        <p>ID: 0388047<br>Scriptwriter of Nightmares</p>
+    </div>
+
+    <div class="member">
+        <img src="Darsshan.jpg" alt="Darrshan">
+        <h3>Darrshan Ananth Kumar</h3>
+        <p>ID: 0387308<br>Sound of Screams Engineer</p>
+    </div>
+</section>
+
+<footer>© 2025 6 Nights at Seoul</footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 1. viewport = mobile fix -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>6 Nights at Seoul – Home</title>
+    <link rel="stylesheet" href="horror.css">
+
+    <!-- 2. mobile-only tweaks (after horror.css) -->
+    <style>
+        /* ---- MOBILE FIRST ---- */
+        @media (max-width: 600px) {
+            /* kill side scroll */
+            html,body{overflow-x:hidden}
+            body{padding:0 8px;font-size:16px}
+
+            /* nav – fixed vertical stack */
+            .navbar{
+                position:fixed;
+                top:0;left:0;right:0;
+                background:rgba(10,10,10,.95);
+                backdrop-filter:blur(4px);
+                display:flex;
+                flex-direction:column;
+                gap:6px;
+                padding:8px 0;
+                z-index:1000;
+            }
+            .navbar a{
+                width:100%;
+                padding:12px;
+                text-align:center;
+                margin:0;
+                font-size:1rem;
+            }
+
+            /* content clears sticky nav */
+            header,section,body>h1{margin-top:120px}
+
+            /* hero image never overflows */
+            section img{
+                max-width:100%;
+                height:auto;
+                max-height:50vh;
+            }
+
+            /* bigger tap targets */
+            .btn{
+                min-width:160px;
+                padding:14px 24px;
+                font-size:1.1rem;
+                border-radius:30px;
+                text-decoration:none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+ <div class="navbar">
+    <div class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Navigation</a>
+        <div class="dropdown-content">
+            <a href="index.html">Home</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="tickets.html">Tickets</a>
+            <a href="map.html">Park Map</a>
+            <a href="event.html">Events</a>
+            <a href="Dinner.html">Dining & Shopping</a>
+            <a href="Visitor.html">Visitor Info</a>
+            <a href="ContactUs.html">Contact Us</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+    </div>
+</div>
+<style>
+.dropbtn {
+    background-color: var(--blood);
+    color: var(--bone);
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown button on hover & focus */
+.dropbtn:hover, .dropbtn:focus {
+    background-color: var(--glow);
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--mist);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: var(--bone);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+    background-color: var(--glow);
+}</style>
+    <!-- 4. page content -->
+    <header>
+        <h1>6 Nights at Seoul</h1>
+        <p>Enter … if you dare.</p>
+    </header>
+
+    <section>
+        <img src="6 Nights at Seoul Home Page.jpg" alt="Seoul Horror Park">
+        <p>Seoul’s only horror-themed amusement park opens after midnight.<br>
+           Survive six nights of terror, haunted mazes and bleeding-edge rides.</p>
+        <a class="btn" href="attractions.html">Face Your Fears</a>
+    </section>
+
+    <footer>© 2025 6 Nights at Seoul – Survival not guaranteed</footer>
+</body>
+</html>

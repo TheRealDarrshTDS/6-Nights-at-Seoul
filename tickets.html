@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tickets - 6 Nights at Seoul</title>
+    <link rel="stylesheet" href="horror.css">
+</head>
+
+<style>
+    .ticket-table {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        border-collapse: collapse;
+    }
+
+    .ticket-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(199, 0, 0, 0.3);
+        vertical-align: middle;
+    }
+
+    .ticket-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .ticket-table input[type="radio"] {
+        margin-right: 10px;
+        accent-color: var(--glow);
+    }
+
+    .ticket-table label {
+        cursor: pointer;
+        width: 100%;
+        display: block;
+    }
+
+    .ticket-table tr:hover {
+        background: rgba(255, 0, 68, 0.1);
+    }
+</style>
+
+<body>
+<div class="navbar">
+    <div class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">Navigation</a>
+        <div class="dropdown-content">
+            <a href="index.html">Home</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="tickets.html">Tickets</a>
+            <a href="map.html">Park Map</a>
+            <a href="event.html">Events</a>
+            <a href="Dinner.html">Dining & Shopping</a>
+            <a href="Visitor.html">Visitor Info</a>
+            <a href="ContactUs.html">Contact Us</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+    </div>
+</div>
+<style>
+.dropbtn {
+    background-color: var(--blood);
+    color: var(--bone);
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown button on hover & focus */
+.dropbtn:hover, .dropbtn:focus {
+    background-color: var(--glow);
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--mist);
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: var(--bone);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+    background-color: var(--glow);
+}</style>
+
+<h1>Blood Money</h1>
+
+<form action="ContactUs.html" method="get">
+    <table class="card ticket-table">
+        <tr>
+            <td><input type="radio" name="ticket" value="adult" id="adult" required></td>
+            <td><label for="adult">Adult (13+)</label></td>
+            <td>RM259</td>
+        </tr>
+        <tr>
+            <td><input type="radio" name="ticket" value="child" id="child"></td>
+            <td><label for="child">Child (3-12)</label></td>
+            <td>RM129</td>
+        </tr>
+        <tr>
+            <td><input type="radio" name="ticket" value="senior" id="senior"></td>
+            <td><label for="senior">Senior (60+)</label></td>
+            <td>RM65</td>
+        </tr>
+        <tr>
+            <td><input type="radio" name="ticket" value="annual" id="annual"></td>
+            <td><label for="annual">Annual Pass</label></td>
+            <td>RM499</td>
+        </tr>
+    </table>
+    <p>Prices include access to all haunted attractions after midnight.</p>
+    <button type="submit" class="btn">Book Now</button>
+</form>
+
+<footer>© 2025 6 Nights at Seoul</footer>
+</body>
+</html>

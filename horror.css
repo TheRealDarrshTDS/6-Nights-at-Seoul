@@ -1,0 +1,329 @@
+:root{
+    --blood:#c70000;
+    --glow:#ff0044;
+    --dark:#0a0a0a;
+    --mist:#1a1a1a;
+    --bone:#e0e0e0;
+    --radius:0;
+    --font:'Creepster','Arial',sans-serif;
+}
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background-color:var(--dark);
+    color:var(--bone);
+    font-family:var(--font);
+    background-image:
+        radial-gradient(circle at 20% 50%,rgba(255,0,68,.15),transparent 40%),
+        radial-gradient(circle at 80% 80%,rgba(199,0,0,.15),transparent 40%);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+header,section,body>h1{
+    margin-top:80px;
+} 
+
+.navbar{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:1000;
+}
+
+.navbar a{
+    margin-left:15px;
+    text-decoration:none;
+    color:var(--bone);
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:var(--glow);
+    text-shadow:0 0 8px var(--glow);
+}
+
+h1,h2,h3{
+    color:var(--glow);
+    text-shadow:0 0 6px var(--blood);
+    margin:.5em 0;
+}
+
+.btn{
+    display: inline-block;
+    background: var(--blood);
+    color: var(--bone);
+    padding: .7rem 1.4rem;
+    border: 1px solid var(--glow);
+    transition: .3s;
+    text-decoration: none; 
+    border-radius: 25px; 
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    background: var(--glow);
+    box-shadow: 
+        0 0 12px var(--glow),
+        0 0 20px var(--glow),
+        0 0 30px var(--blood);
+    transform: translateY(-2px);
+    animation: pulse 1.5s infinite;
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 0 8px var(--glow),
+        0 0 15px var(--blood);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 12px var(--glow); }
+    50% { box-shadow: 0 0 20px var(--glow), 0 0 30px var(--blood); }
+    100% { box-shadow: 0 0 12px var(--glow); }
+}
+
+.card,.member,.event-card,.attraction-card{
+    background:var(--mist);
+    border:1px solid var(--blood);
+    padding:1rem;
+    margin:1rem 0;
+    box-shadow:0 0 10px rgba(199,0,0,.4);
+}
+img{
+    max-width:100%;
+    filter:grayscale(70%) contrast(110%);
+}
+footer{
+    text-align:center;
+    padding:1rem;
+    font-size:.8rem;
+    color:var(--blood);
+}
+
+div{
+    border-radius:12px;
+}
+
+.contact-table{
+    width:100%;
+    max-width:600px;
+    margin:1rem auto;
+    border-collapse:collapse;
+}
+
+.contact-table td{
+    padding:.6rem .8rem;
+    vertical-align:top;
+}
+
+.contact-table input,.contact-table select,.contact-table textarea{
+    width:100%;padding:.5rem;border:1px solid var(--glow);border-radius:8px;
+    background:var(--mist);color:var(--bone);
+}
+
+.contact-table button{margin-top:.8rem;}
+
+img[src="6 Nights at Seoul Home Page.jpg"],
+img[src="horrorparkmap.png"] {
+    border: 3px solid var(--blood);
+    border-radius: 15px;
+    box-shadow: 
+        0 0 20px rgba(199, 0, 0, 0.6),
+        inset 0 0 20px rgba(255, 0, 68, 0.3);
+    padding: 8px;
+    background: linear-gradient(45deg, var(--dark) 0%, var(--mist) 100%);
+}
+
+section,table,form,.card,.member,.event-card,.attraction-card{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.card, 
+.member, 
+.event-card, 
+.attraction-card,
+.ticket-table tr {
+    transition: transform .25s ease, box-shadow .25s ease;
+    will-change: transform;
+}
+
+.card:hover, 
+.member:hover, 
+.event-card:hover, 
+.attraction-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(199, 0, 0, .45),
+                0 0 16px rgba(255, 0, 68, .6);
+}
+
+.ticket-table tr:hover {
+    background: rgba(255, 0, 68, .08);
+}
+
+/* ===== MOBILE – FINAL HORROR FIX ===== */
+@media (max-width: 600px) {
+  /* 0. base reset */
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden}          /* kill horizontal scroll */
+  body{padding:0 8px;font-size:16px}
+
+  /* 1. nav – vertical sticky bar */
+  .navbar{
+      position:absolute;                   /* not absolute */
+      top:0;left:0;right:0;
+      background:rgba(10,10,10,.95);
+      backdrop-filter:blur(4px);
+      display:flex;
+      flex-direction:column;            /* FORCE stack */
+      gap:6px;
+      padding:8px 0;
+      z-index:1000;
+  }
+  .navbar a{
+      width:100%;
+      padding:12px;
+      text-align:center;
+      font-size:1rem;
+      margin:0;
+  }
+
+  /* push content below sticky nav */
+  header,section,body>h1{margin-top:100px}
+
+  /* 2. buttons – fat fingers */
+  .btn{
+      min-width:160px;
+      padding:14px 24px;
+      font-size:1.1rem;
+      border-radius:30px;
+      text-decoration:none;
+  }
+
+  /* 3. cards – single column */
+  .team-grid{grid-template-columns:1fr}
+  .member{width:100%;height:auto;min-height:380px}
+
+  /* 4. images – never overflow */
+  img{max-width:100%;height:auto}
+
+  /* 5. ticket table – card layout */
+  .ticket-table tr{
+      display:block;
+      border:1px solid var(--blood);
+      border-radius:12px;
+      margin-bottom:10px;
+  }
+  .ticket-table td{
+      display:block;
+      width:100%;
+      text-align:center;
+      padding:10px 5px;
+  }
+  .ticket-table input[type="radio"]{
+      width:24px;height:24px;
+  }
+}
+/* ===== MOBILE-FIRST RESPONSIVE FIXES ===== */
+@media (max-width: 600px) {
+  /* Kill horizontal scroll */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 0 8px;
+    font-size: 16px;
+  }
+
+  /* Navbar -> vertical stack */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+    z-index: 1000;
+  }
+
+  .navbar a {
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  /* Push content below nav */
+  header, section, body > h1, h1, h2 {
+    margin-top: 120px;
+  }
+
+  /* Images responsive */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Cards -> single column */
+  .team-grid,
+  .card,
+  .event-card,
+  .attraction-card {
+    width: 100%;
+    margin: 1rem 0;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .member {
+    width: 100%;
+    height: auto;
+    min-height: 380px;
+  }
+
+  /* Ticket table -> card layout */
+  .ticket-table tr {
+    display: block;
+    border: 1px solid var(--blood);
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .ticket-table td {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px 5px;
+  }
+
+  /* Bigger tap targets */
+  .btn {
+    min-width: 160px;
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    text-decoration: none;
+  }
+}
